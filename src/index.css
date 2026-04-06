@@ -1,0 +1,86 @@
+:root {
+  --bg: #FCF9F6;
+  --text-main: #5C4F4A;
+  --text-muted: #8F817B;
+  --accent-1: #E0BDBA;
+  --accent-2: #C4BEDA;
+  --accent-3: #B8CBB8;
+  --accent-4: #F0D5D1;
+  --card-bg: rgba(255, 255, 255, 0.6);
+  --card-border: rgba(255, 255, 255, 0.9);
+  --font-body: 'Quicksand', sans-serif;
+  --font-heading: 'Playfair Display', serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(224, 189, 186, 0.25), transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(196, 190, 218, 0.25), transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(184, 203, 184, 0.2), transparent 50%);
+  background-attachment: fixed;
+  scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.glass-panel {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.glass-panel:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(224, 189, 186, 0.3);
+}
+
+.highlight-text {
+  font-style: italic;
+  color: var(--text-main);
+  position: relative;
+  display: inline-block;
+}
+
+.highlight-text::after {
+  content: '';
+  position: absolute;
+  bottom: 0.1em;
+  left: 0;
+  width: 100%;
+  height: 0.3em;
+  background: var(--accent-1);
+  z-index: -1;
+  border-radius: 4px;
+  opacity: 0.6;
+}
